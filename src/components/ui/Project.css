@@ -1,155 +1,168 @@
+/* ============================================
+   BASE STYLES
+   ============================================ */
 .image-container {
   padding-top: 0;
-
-  /* Ensure no padding by default */
   position: relative;
-
-  /* Create a positioning context for child elements */
   display: flex;
   flex-direction: column;
-
-  /* Stack children vertically */
 }
 
 .image-container button {
   position: absolute;
-
-  /* Allows the button to be placed anywhere on the image */
   bottom: 0;
   left: 50%;
-
-  /* Centers the button horizontally */
   transform: translate(-50%);
-
-  /* Adjusts positioning to the center */
   background-color: rgba(18, 33, 95, 0.342);
-
-  /* Button background color */
   transition: background-color 1.5s;
   backdrop-filter: blur(5px);
-
-  /* Adds a background blur effect */
   color: white;
-
-  /* Makes text color white */
   border: none;
-
-  /* Removes the border */
   padding: 10px 20px;
-
-  /* Spacing inside the button */
   cursor: pointer;
-
-  /* Pointer cursor for interactivity */
   border-radius: 8px;
-
-  /* Rounded corners */
-
-  /* font-weight: bold; */
-
-  /* Makes the text bold */
   font-family: Verdana, sans-serif;
-
-  /* Sets font to Arial with fallback */
   font-size: 20px;
-
-  /* Increases font size */
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
-
-  /* Black drop shadow for the text */
-
-  width: 100%;
+  width: calc(100% - 2rem);
 }
 
 .image-container button:hover {
   background-color: #24263a;
-
-  /* Darker background on hover */
-
-  /* color: white; /* Text color */
   transition: background-color 0.3s;
 }
 
-/* For screens exactly 1024px wide */
-@media (min-width: 1024px) and (max-width: 1024px) {
-  .image-container {
-    padding-top: 120px !important;
-  }
+/* ============================================
+   BUTTON CONTAINER (Tag buttons)
+   ============================================ */
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0 1rem;
 }
 
-/* For small screens, make sure there's no extra padding */
-@media (max-width: 576px) {
-  .image-container {
-    padding-top: 0 !important;
-
-    /* Remove unwanted padding on small screens */
-  }
-
-  .scroll-container {
-    height: 300px;
-
-    /* Adjusted height for small screens */
-  }
+.button-container > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 .button-container .custom-btn {
   background-color: lightgray;
-
-  /* Light gray background with !important */
   border-radius: 8px;
-
-  /* Slightly rounded corners */
   color: black;
-
-  /* Black text color */
   transition: background-color 2.1s;
-
-  /* Smooth color transition */
   padding-left: 16px;
-
-  /* Custom padding */
   padding-right: 16px;
-
-  /* Custom padding */
+  white-space: nowrap;
 }
 
 .button-container .custom-btn:hover {
   background-color: #24263a;
-
-  /* Darker gray when hovered */
   color: white;
-
-  /* White text when hovered */
   transition: background-color 0.5s;
 }
 
-.button-container {
+/* ============================================
+   SCROLL CONTAINER
+   ============================================ */
+.scroll-container {
+  overflow: hidden;
+  height: 100%;
+  min-height: 500px;
+  position: relative;
+  flex: 1;
+  border-radius: 8px;
+}
+
+.scroll-image,
+.scroll-image-lepenec,
+.scroll-image2,
+.scroll-image3 {
   display: flex;
-  flex-wrap: wrap;
-
-  /* Allows buttons to wrap onto a new row */
-
-  /* gap: 0.5rem;  */
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  width: 100%;
 }
 
-@media (max-width: 576px) {
-  .button-container {
-    display: flex;
-    justify-content: center;
-  }
+.scroll-image { animation: scrollUp 18s linear infinite; }
+.scroll-image-lepenec { animation: scrollUp 70s linear infinite; }
+.scroll-image2 { animation: scrollUp 45s linear infinite; }
+.scroll-image3 { animation: scrollUp 25s linear infinite; }
+
+@keyframes scrollUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
 }
 
-h1 {
-  font-weight: 600;
+.scroll-image img,
+.scroll-image-lepenec img,
+.scroll-image2 img,
+.scroll-image3 img {
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
 }
 
-h3 {
-  font-weight: bolder;
+/* ============================================
+   TYPOGRAPHY & UTILITIES
+   ============================================ */
+h1 { font-weight: 600; }
+h3 { font-weight: bolder; }
+
+.img-thumbnail {
+  border: none !important;
 }
 
-/* Here are placed all css properties that are same for both Projects, CodingProjects and ResearchProject. */
+.unselectable {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
 
-/* Lines-left */
+/* ============================================
+   DIVIDER
+   ============================================ */
+.divider-xs {
+  display: none;
+  width: 80%;
+  height: 1px;
+  background:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0),
+      #888,
+      rgba(0, 0, 0, 0)
+    );
+  border-radius: 5px;
+  margin: 10px auto 5px auto;
+}
+
+/* ============================================
+   VIEW MORE / LESS TOGGLES
+   ============================================ */
+.toggle-text-inline,
+.toggle-text {
+  cursor: pointer;
+  font-weight: bold;
+  color: #000;
+}
+
+.toggle-text-inline:hover,
+.toggle-text:hover {
+  color: #24263a;
+}
+
+.toggle-text-container {
+  padding: 0.5rem 1rem;
+}
+
+/* ============================================
+   DECORATIVE LINES
+   ============================================ */
 .frame .lines {
   position: relative;
   width: 550px;
@@ -179,10 +192,6 @@ h3 {
   left: 0;
 }
 
-/* Lines-left */
-
-/* Lines-right */
-
 .frame-right .lines-right {
   width: 550px;
   height: 6px;
@@ -211,196 +220,218 @@ h3 {
   right: 0;
 }
 
-/* Lines-right */
+/* ============================================
+   MOBILE — up to 575px (phones)
+   ============================================ */
+@media (max-width: 575px) {
+  .image-container {
+    padding: 1rem !important;
+  }
 
-.img-thumbnail {
-  border: none !important;
-}
+  .scroll-container {
+    min-height: 280px;
+    height: 320px;
+  }
 
-@media (max-width: 768px) {
+  .image-container button {
+    font-size: 16px;
+    padding: 8px 16px;
+    width: calc(100% - 2rem);
+  }
+
+  h1 {
+    font-size: 1.6rem;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  .frame {
+    padding: 0.75rem !important;
+  }
+
+  .frame p {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 0.75rem;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .button-container {
+    justify-content: center;
+    padding: 0.5rem 0.5rem 1rem 0.5rem;
+  }
+
+  .button-container > div {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .button-container .custom-btn {
+    flex: 1 1 calc(50% - 0.4rem);
+    text-align: center;
+    margin: 0.2rem !important;
+  }
+
   .text-trunc-projects {
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
     -webkit-line-clamp: 3;
-
-    /* Limit to 4 lines */
     line-clamp: 3;
-
-    /* Standard property for compatibility */
     -webkit-box-orient: vertical;
     white-space: normal;
     word-wrap: break-word;
+  }
+
+  .divider-xs {
+    display: block;
   }
 
   #see-more-project-Asprovalta,
   #see-more-project-Lepenec,
   #see-more-project-Programming,
   #see-more-project-FakeClothes {
-    /* padding-right: 35%;
-padding-left: 35%; */
-
     left: 0%;
     padding-left: 10%;
     background-color: rgb(250, 250, 250);
   }
 }
 
-.scroll-container {
-  overflow: hidden;
-
-  /* height: 520px; */
-  height: 100%;
-  min-height: 500px;
-
-  /* Adjust height to control visible area */
-
-  /* max-width: 900px;  */
-  position: relative;
-  flex: 1;
-}
-
-@media (max-width: 576px) {
+/* ============================================
+   SMALL TABLET — 576px to 767px
+   ============================================ */
+@media (min-width: 576px) and (max-width: 767px) {
   .scroll-container {
-    height: 300px;
-
-    /* Adjusted height for small screens */
-  }
-}
-
-/* Scrolling effect for the image */
-.scroll-image {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  top: 0;
-  animation: scrollUp 18s linear infinite;
-
-  /* Adjust the duration to control speed */
-}
-
-.scroll-image-lepenec {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  top: 0;
-  animation: scrollUp 70s linear infinite;
-
-  /* Adjust the duration to control speed */
-}
-
-.scroll-image2 {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  top: 0;
-  animation: scrollUp 45s linear infinite;
-
-  /* Adjust the duration to control speed */
-}
-
-.scroll-image3 {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  top: 0;
-  animation: scrollUp 25s linear infinite;
-
-  /* Adjust the duration to control speed */
-}
-
-/* Animation for scrolling */
-@keyframes scrollUp {
-  from {
-    transform: translateY(0);
+    min-height: 380px;
+    height: 450px;
   }
 
-  to {
-    transform: translateY(-50%);
+  h1 { font-size: 2rem; }
+  h3 { font-size: 1.3rem; }
 
-    /* Scroll up by half the container's height to loop */
+  .button-container {
+    justify-content: flex-start;
   }
-}
 
-@media (max-width: 768px) {
-  /* Make images full-width on tablets */
-  .scroll-container img {
-    width: 100%;
+  .button-container .custom-btn {
+    flex: 0 1 auto;
   }
-}
 
-/* Apply full width to the images in tablet view and make them unselectable */
-.col-12 .scroll-container {
-  overflow: hidden;
-  height: 520px;
-  position: relative;
-}
-
-@media (max-width: 576px) {
-  .col-12 .scroll-container {
-    height: 300px;
-
-    /* Adjusted height for small screens */
+  .text-trunc-projects {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    word-wrap: break-word;
   }
-}
 
-.scroll-image img {
-  width: 100%;
-  pointer-events: none;
-
-  /* Prevent image selection */
-  user-select: none;
-
-  /* Prevent text/image selection */
-}
-
-/* Unselectable class to prevent selection */
-.unselectable {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-
-.divider-xs {
-  display: none;
-
-  /* Hidden by default */
-  width: 80%;
-
-  /* Adjust width as needed */
-  height: 1px;
-
-  /* Slightly thicker line */
-  background:
-    linear-gradient(
-      to right,
-      rgba(0, 0, 0, 0),
-      #888,
-      rgba(0, 0, 0, 0)
-    );
-
-  /* Gradient fades at edges */
-  border-radius: 5px;
-
-  /* Rounded edges for a softer look */
-  margin: 10px auto 5px auto;
-
-  /* Center with space above and below */
-}
-
-@media (max-width: 991px) {
   .divider-xs {
     display: block;
-
-    /* Show only on xs screens */
   }
 }
 
-@media (max-width: 480px) {
-  .course-card-wrapper {
-    flex-basis: 100%;
+/* ============================================
+   TABLET — 768px to 991px
+   ============================================ */
+@media (min-width: 768px) and (max-width: 991px) {
+  .scroll-container {
+    min-height: 450px;
+    height: 520px;
+  }
 
-    /* Display one card per row on even smaller screens */
+  h1 { font-size: 2.2rem; }
+  h3 { font-size: 1.4rem; }
+
+  .image-container {
+    padding: 1.5rem !important;
+  }
+
+  .text-trunc-projects {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    word-wrap: break-word;
+  }
+
+  .divider-xs {
+    display: block;
+  }
+}
+
+/* ============================================
+   LAPTOP — 992px to 1199px
+   ============================================ */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .scroll-container {
+    min-height: 480px;
+    height: 520px;
+  }
+
+  h1 { font-size: 2.2rem; }
+  h3 { font-size: 1.3rem; }
+
+  .frame {
+    padding: 1rem !important;
+  }
+
+  .frame h1,
+  .frame h3 {
+    margin-left: 1.5rem !important;
+  }
+
+  .frame p {
+    font-size: 0.95rem;
+  }
+
+  .image-container {
+    padding: 1rem !important;
+  }
+}
+
+/* ============================================
+   DESKTOP — 1200px to 1399px
+   ============================================ */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .scroll-container {
+    min-height: 520px;
+    height: 560px;
+  }
+
+  h1 { font-size: 2.5rem; }
+  h3 { font-size: 1.4rem; }
+}
+
+/* ============================================
+   LARGE DESKTOP — 1400px+
+   ============================================ */
+@media (min-width: 1400px) {
+  .scroll-container {
+    min-height: 560px;
+    height: 620px;
+  }
+
+  h1 { font-size: 2.8rem; }
+  h3 { font-size: 1.5rem; }
+
+  .frame {
+    padding: 2rem !important;
   }
 }

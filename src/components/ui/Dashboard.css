@@ -1,169 +1,332 @@
-.dashboard-container {
-  display: flex;
-  flex-direction: column;
-  padding: 40px 5%;
-  font-family: Arial, sans-serif;
-  background-image: linear-gradient(to left, #685ed8, #b698aa);
-  width: 100vw;
-  height: 100vh;
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* ============================================================
+   BASE / CONTAINER
+   ============================================================ */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-.select-ongoing {
-  background-color: #b698aa !important;
-  color: white;
-}
-
-.select-past {
-  background-color: #b698aa !important;
-  color: white;
-}
-
-.select-upcoming {
-  background-color: #b698aa !important;
-  color: white;
-}
-
-/* NAVBAR */
-.navbar-dashboard {
+.dashboard-container {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+
+  /* Fluid padding: 16px on phones -> 40px/5% on desktop */
+  padding: clamp(16px, 3vw, 40px) clamp(16px, 5vw, 64px);
+  font-family: 'Inter', Arial, sans-serif;
+  background-image: linear-gradient(to left, #685ed8, #b698aa);
+
+  /* 100vw causes a horizontal scrollbar; 100% doesn't.
+     min-height (not height) lets content grow past one screen. */
+  width: 100%;
+  min-height: 100vh;
+
+  /* dvh = visible screen height (no jump when the phone's address bar hides).
+     Valid modern CSS; stylelint 13 just doesn't know the unit yet. */
+  /* stylelint-disable-next-line unit-no-unknown */
+  min-height: 100dvh;
+}
+
+/* ============================================================
+   NAVBAR — title left, links perfectly centered
+   ============================================================ */
+
+.navbar-dashboard {
+  display: grid;
+
+  /* 1fr | auto | 1fr keeps the middle column truly centered
+     regardless of how wide the title is. */
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  margin-bottom: 30px;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: clamp(20px, 3vw, 34px);
 }
 
 .dashboard-title {
-  font-size: 28px;
-  font-weight: bold;
-  color: #333;
+  grid-column: 1;
+  justify-self: start;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  color: #17122e;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
+/* Home / Courses / Settings — centered, evenly spaced */
 .orange-navbar {
+  grid-column: 2;
+  justify-self: center;
   display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 24px);
+  flex-wrap: wrap;
 }
 
 .orange-navbar a {
-  background-color: #685ed8;
-  color: white;
-  padding: 10px 20px;
-  border-radius: 18px;
+  background-color: #5b50d8;
+  color: #fff;
+  padding: 10px clamp(16px, 2vw, 24px);
+  border-radius: 999px;
   text-decoration: none;
-  font-size: 18px;
-  transition: background 0.3s;
+  font-size: clamp(14px, 1.4vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(63, 51, 165, 0.28);
+  transition: background 0.18s ease, transform 0.12s ease;
 }
 
 .orange-navbar a:hover {
-  background-color: #5845b0;
+  background-color: #4a40c4;
+  transform: translateY(-1px);
 }
 
-.navbar-icons {
-  display: flex;
-  gap: 10px;
-  align-items: center;
+.orange-navbar a:active {
+  transform: scale(0.97);
 }
 
-.profile-icon {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
+.orange-navbar a:focus-visible {
+  outline: 2px solid #17122e;
+  outline-offset: 2px;
 }
 
-/* GRID LAYOUT */
+/* ============================================================
+   MAIN GRID — named areas so every breakpoint reflows cleanly
+   ============================================================ */
+
 .main-content {
-  background-image: linear-gradient(to left, #685ed8, #b698aa);
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: auto auto;
-  gap: 20px;
+  grid-template-columns: minmax(280px, 1.05fr) 1fr 1fr;
+  grid-template-areas:
+    "profile courses courses"
+    "info    calendar inbox";
+  gap: clamp(14px, 1.8vw, 22px);
+  align-items: stretch;
 }
 
-.profile-section {
-  grid-column: 1 / 2;
-  grid-row: 1;
+/* ============================================================
+   PROFILE — redesigned card (.ps-*)
+   ============================================================ */
+
+.profile-section.ps-card {
+  grid-area: profile;
+  position: relative;
+  overflow: hidden;
   background-color: rgba(219, 208, 221, 0.5);
-  padding: 20px;
   border-radius: 28px;
+  padding: clamp(18px, 2vw, 24px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 250px;
+}
+
+/* Top: avatar + identity */
+
+.ps-top {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 20px;
-  height: 250px;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ps-avatar-wrap {
   position: relative;
+  flex-shrink: 0;
 }
 
-.profile-pic {
-  margin-bottom: 40px;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
+.ps-avatar {
+  width: clamp(84px, 8vw, 112px);
+  height: clamp(84px, 8vw, 112px);
+  border-radius: 36px; /* squircle */
   object-fit: cover;
-}
-
-.profile-details {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-}
-
-.profile-info h2 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.profile-info .job-title {
-  margin: 0;
-  font-size: 13px;
-  color: gray;
-}
-
-.profile-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.icon-group {
-  display: flex;
-  gap: 10px;
-}
-
-.icon-btn {
-  background-color: #eee;
+  display: block;
   border: none;
-  width: 36px;
-  height: 36px;
+  box-shadow: 0 8px 20px rgba(52, 42, 130, 0.22);
+  background: transparent;
+}
+
+.ps-status-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  font-size: 16px;
+  background: #22c55e;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.ps-identity {
+  min-width: 0;
+  flex: 1;
+}
+
+.ps-name {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 700;
+  color: #17122e;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ps-role {
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6f6a8a;
+}
+
+/* Bottom: quick actions + time slots */
+
+.ps-bottom {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ps-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.ps-action-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
   cursor: pointer;
+  background: rgba(255, 255, 255, 0.85);
+  color: #4c3fbf;
+  font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 3px 10px rgba(70, 60, 160, 0.18);
+  transition: transform 0.12s ease, background 0.15s ease;
 }
 
-/* Profile Bottom (Meetings button) */
-.profile-bottom {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
+.ps-action-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
 }
 
-.time-slots h3 {
-  margin: 0;
-  font-size: 12px;
-  color: gray;
+.ps-action-btn:focus-visible {
+  outline: 2px solid #17122e;
+  outline-offset: 2px;
+}
+
+.ps-timeslots {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.ps-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6f6a8a;
+}
+
+.ps-month-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 12px;
+  background: #5b50d8;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(63, 51, 165, 0.3);
+  transition: background 0.15s ease, transform 0.12s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ps-month-btn:hover {
+  background: #4a40c4;
+}
+
+.ps-month-btn:active {
+  transform: scale(0.97);
+}
+
+.ps-month-btn:focus-visible {
+  outline: 2px solid #17122e;
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   DETAILED INFO
+   ============================================================ */
+
+.detailed-info {
+  grid-area: info;
+  background-color: rgba(219, 208, 221, 0.5);
+  padding: clamp(16px, 1.6vw, 20px);
+  border-radius: 28px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 15px;
+  background-color: #f9f9f9;
+  padding: 10px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.info-item span {
+  font-size: 14px;
+  color: #333;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   CALENDAR
+   ============================================================ */
+
+.calendar {
+  grid-area: calendar;
+  background-color: rgba(219, 208, 221, 0.5);
+  padding: clamp(16px, 1.6vw, 20px);
+  border-radius: 28px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  min-width: 0; /* lets the grid shrink it instead of overflowing */
 }
 
 .month-btn {
-  background-color: #685ed8;
+  background-color: #5b50d8;
   color: white;
   padding: 8px 14px;
   border-radius: 8px;
@@ -172,264 +335,6 @@
   margin-top: 4px;
   border: none;
   cursor: pointer;
-}
-
-.meeting-btn {
-  background-color: white;
-  border: 1px solid gray;
-  padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: black;
-  cursor: pointer;
-}
-
-/* Ongoing Courses */
-.ongoing-courses {
-  grid-column: 2 / 4;
-  grid-row: 1;
-  background-color: rgba(219, 208, 221, 0.5);
-  padding: 20px;
-  border-radius: 28px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  height: 250px;
-}
-
-.ongoing-courses-title {
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
-}
-
-.courses-container {
-  display: flex;
-  gap: 20px;
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-}
-
-.course {
-  flex: 0 0 calc(33.33% - 13.33px);
-  background-color: #f9f9f9;
-  padding: 20px;
-  text-align: center;
-  border-radius: 30px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-}
-
-/* NEW Dropdown Style: only arrow visible */
-.dropdown-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin-bottom: 15px;
-  gap: 10px;
-}
-
-.category-label {
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
-}
-
-.arrow-only-select-wrapper {
-  position: relative;
-  width: 25px;
-}
-
-.arrow-only-select {
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
-  position: relative;
-  z-index: 2;
-  appearance: none;
-  background: none;
-  border: none;
-}
-
-.custom-arrow-icon {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: #333;
-}
-
-.option:hover {
-  background-color: #685ed8;
-}
-
-/* Ongoing course navigation buttons */
-.course-navigation {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 10px;
-}
-
-.nav-arrow {
-  background-color: transparent;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
-  padding: 10px;
-}
-
-.nav-arrow:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
-/* Info Button for Course */
-.course-info-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background-color: #eee;
-  border: none;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  font-size: 16px;
-  color: black;
-  transition: background-color 0.3s;
-}
-
-.course-info-btn:hover {
-  background-color: #ddd;
-}
-
-.course-hover-container {
-  position: relative;
-}
-
-.review-course-btn {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #685ed8;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  width: calc(100% - 40px);
-  max-width: 120px;
-  transition: background-color 0.3s;
-}
-
-.review-course-btn:hover {
-  background-color: #5845b0;
-}
-
-.course-month {
-  background-color: #685ed8;
-  color: white;
-  font-weight: bold;
-  padding: 3px;
-  border-radius: 8px;
-  font-size: 10px;
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  text-align: center;
-  cursor: pointer;
-}
-
-.course-name {
-  padding-top: 20px;
-  padding-bottom: 60px;
-  font-size: 16px;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 10px;
-  max-height: 80px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.progress-text,
-.days-left {
-  font-size: 12px;
-  color: gray;
-  text-align: center;
-  margin-top: 5px;
-}
-
-.days-left {
-  color: #888;
-}
-
-.completed-course-text {
-  color: #28a745;
-  font-weight: 600;
-  font-size: 12px;
-  text-align: center;
-  position: absolute;
-  bottom: 45px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 40px);
-  z-index: 1;
-  white-space: nowrap;
-}
-
-/* Detailed Info */
-.detailed-info {
-  grid-column: 1 / 2;
-  grid-row: 2;
-  background-color: rgba(219, 208, 221, 0.5);
-  padding: 20px;
-  border-radius: 28px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-.info-item {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  font-size: 15px;
-  background-color: #f9f9f9;
-  padding: 10px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.info-item span {
-  font-size: 14px;
-  color: #333;
-}
-
-/* Calendar */
-.calendar {
-  grid-column: 2 / 3;
-  grid-row: 2;
-  background-color: rgba(219, 208, 221, 0.5);
-  padding: 20px;
-  border-radius: 28px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 .current-day {
@@ -442,21 +347,24 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-bottom: 15px;
 }
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(4px, 0.8vw, 10px);
 }
 
 .calendar-day {
   background-color: #f0f0f0;
-  padding: 10px;
+  padding: clamp(6px, 0.9vw, 10px);
   border-radius: 6px;
   text-align: center;
   position: relative;
+  font-size: clamp(12px, 1.1vw, 15px);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
@@ -488,7 +396,7 @@
 .calendar-event-dots {
   position: absolute;
   left: 50%;
-  bottom: 6px;
+  bottom: 4px;
   transform: translateX(-50%);
   display: flex;
   gap: 4px;
@@ -517,8 +425,9 @@
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 20px;
   padding: 20px;
-  width: 320px;
-  max-width: 90vw;
+
+  /* Never wider than the viewport on small screens */
+  width: min(320px, calc(100vw - 32px));
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2), 0 8px 16px rgba(0, 0, 0, 0.15);
   opacity: 0;
   pointer-events: none;
@@ -548,6 +457,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   margin-bottom: 16px;
   padding-bottom: 12px;
   border-bottom: 2px solid rgba(0, 0, 0, 0.08);
@@ -564,6 +474,7 @@
   font-size: 0.85rem;
   color: #6b7280;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .calendar-card-section {
@@ -629,7 +540,8 @@
   margin-bottom: 0;
 }
 
-.calendar-day.has-event:hover .calendar-event-card {
+.calendar-day.has-event:hover .calendar-event-card,
+.calendar-day.has-event:focus-within .calendar-event-card {
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, -4px);
@@ -638,7 +550,8 @@
 .calendar-legend {
   display: flex;
   justify-content: center;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
   margin-top: 18px;
   font-size: 0.9rem;
 }
@@ -665,14 +578,17 @@
   background: #fbbc04;
 }
 
-/* Inbox */
+/* ============================================================
+   INBOX
+   ============================================================ */
+
 .inbox {
-  grid-column: 3 / 4;
-  grid-row: 2;
+  grid-area: inbox;
   background-color: rgba(219, 208, 221, 0.5);
-  padding: 20px;
+  padding: clamp(16px, 1.6vw, 20px);
   border-radius: 28px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  min-width: 0;
 }
 
 .message {
@@ -689,13 +605,17 @@
   height: 40px;
   border-radius: 50%;
   margin-right: 12px;
+  flex-shrink: 0;
 }
 
 .sender {
   font-weight: bold;
 }
 
-/* Dashboard.css (пример за Details popup) */
+/* ============================================================
+   DETAILS POPUP
+   ============================================================ */
+
 .details-popup {
   position: fixed;
   top: 50%;
@@ -706,7 +626,9 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
   z-index: 1000;
   border-radius: 8px;
-  width: 300px;
+  width: min(300px, calc(100vw - 32px));
+  max-height: 85vh;
+  overflow-y: auto;
 }
 
 .details-overlay {
@@ -727,4 +649,424 @@
   border: none;
   font-size: 1.5rem;
   cursor: pointer;
+}
+
+/* ============================================================
+   ENROLLED COURSES — redesigned section (.ec-*)
+   ============================================================ */
+
+.ongoing-courses.ec-section {
+  grid-area: courses;
+  background-color: rgba(219, 208, 221, 0.5);
+  border-radius: 28px;
+  padding: clamp(18px, 2vw, 24px) clamp(18px, 2vw, 24px) clamp(20px, 2.2vw, 26px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  min-width: 0;
+}
+
+/* --- Header row: heading | filter pills | nav arrows --- */
+
+.ec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.ec-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ec-title {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 700;
+  color: #17122e;
+  letter-spacing: -0.01em;
+}
+
+/* Filter pills */
+
+.ec-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ec-pill {
+  border: none;
+  cursor: pointer;
+  padding: 9px clamp(14px, 1.6vw, 20px);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3f3a5c;
+  background: #eceafb;
+  box-shadow: 0 2px 6px rgba(70, 60, 160, 0.1);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.ec-pill:hover {
+  background: #f6f5ff;
+}
+
+.ec-pill:active {
+  transform: scale(0.97);
+}
+
+.ec-pill:focus-visible {
+  outline: 2px solid #17122e;
+  outline-offset: 2px;
+}
+
+.ec-pill-active,
+.ec-pill-active:hover {
+  background: #5b50d8;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(63, 51, 165, 0.35);
+}
+
+/* "Past" pill — light muted green that blends with the page */
+.ec-pill-past {
+  background: #ddeee4;
+  color: #2e7d54;
+}
+
+.ec-pill-past:hover {
+  background: #e9f5ee;
+}
+
+.ec-pill-past.ec-pill-active,
+.ec-pill-past.ec-pill-active:hover {
+  background: #6fb392;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(111, 179, 146, 0.4);
+}
+
+/* Circular nav arrows */
+
+.ec-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ec-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: #fff;
+  color: #241d4a;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(70, 60, 160, 0.18);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+/* Weaker selectors first, the stronger ":hover:not(:disabled)" last
+   (stylelint: no-descending-specificity) */
+.ec-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ec-nav-btn:focus-visible {
+  outline: 2px solid #17122e;
+  outline-offset: 2px;
+}
+
+.ec-nav-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* --- Cards grid: auto-fits from 3 columns down to 1 --- */
+
+.ec-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+}
+
+.ec-empty {
+  grid-column: 1 / -1;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3f3a5c;
+}
+
+.ec-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-shadow: 0 8px 22px rgba(52, 42, 130, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.ec-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(52, 42, 130, 0.2);
+}
+
+.ec-month {
+  align-self: flex-start;
+  background: #e9e6fb;
+  color: #4c3fbf;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.ec-course-name {
+  margin: 0 0 4px;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 700;
+  color: #17122e;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ec-course-meta {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #6f6a8a;
+  line-height: 1.35;
+}
+
+/* Progress bar */
+
+.ec-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #eceafa;
+  overflow: hidden;
+  margin-bottom: 16px;
+  margin-top: auto;
+}
+
+.ec-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b50d8 0%, #8a6fd8 55%, #cf8fa6 100%);
+  transition: width 0.4s ease;
+}
+
+/* Card footer */
+
+.ec-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ec-status {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* Green "✓ Completed" text — soft muted green that fits the palette */
+.ec-status-completed {
+  color: #3f9a6e;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ec-status-completed .fa-check {
+  font-size: 11px;
+}
+
+.ec-status-progress {
+  color: #221b47;
+}
+
+.ec-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 9px 20px;
+  border-radius: 12px;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.ec-btn:active {
+  transform: scale(0.97);
+}
+
+.ec-btn:focus-visible {
+  outline: 2px solid #17122e;
+  outline-offset: 2px;
+}
+
+.ec-btn-primary {
+  background: #5b50d8;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(63, 51, 165, 0.3);
+}
+
+.ec-btn-primary:hover {
+  background: #4a40c4;
+}
+
+.ec-btn-ghost {
+  background: #efedf9;
+  color: #3f3a5c;
+}
+
+.ec-btn-ghost:hover {
+  background: #e4e1f6;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* Below Laptop (1024px) — 2-column layout.
+   From 1024px (Laptop) up to Laptop L and beyond, the full
+   3-column desktop grid stays identical. */
+@media (max-width: 1023px) {
+  .main-content {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "profile  profile"
+      "courses  courses"
+      "calendar calendar"
+      "info     inbox";
+  }
+}
+
+/* Tablets — navbar stacks: title on top, links centered below */
+@media (max-width: 900px) {
+  .navbar-dashboard {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 14px;
+    text-align: center;
+  }
+
+  .dashboard-title {
+    grid-column: 1;
+    justify-self: center;
+  }
+
+  .orange-navbar {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  .main-content {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "profile"
+      "courses"
+      "calendar"
+      "info"
+      "inbox";
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .orange-navbar {
+    gap: 8px;
+  }
+
+  .orange-navbar a {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 10px 12px;
+  }
+
+  .ec-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ec-nav {
+    align-self: flex-end;
+  }
+
+  .ps-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ps-timeslots {
+    align-items: flex-start;
+  }
+
+  .ec-card-footer .ec-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .calendar-legend {
+    font-size: 0.8rem;
+  }
+}
+
+/* Very small phones — tighten the calendar */
+@media (max-width: 400px) {
+  .calendar-grid {
+    gap: 3px;
+  }
+
+  .calendar-day {
+    padding: 5px 2px;
+    font-size: 11px;
+    border-radius: 5px;
+  }
+
+  .calendar-event-dots {
+    bottom: 2px;
+  }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ec-card,
+  .ec-pill,
+  .ec-nav-btn,
+  .ec-btn,
+  .ec-progress-fill,
+  .ps-action-btn,
+  .ps-month-btn,
+  .orange-navbar a,
+  .calendar-day,
+  .calendar-event-card {
+    transition: none;
+  }
 }

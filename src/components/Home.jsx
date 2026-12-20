@@ -41,6 +41,16 @@ function Home() {
     setSelectedCourse(null);
   };
 
+  // Helper function to check if course hasn't started yet
+  const isCourseUpcoming = (startDate) => {
+    if (!startDate) return false;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const courseStart = new Date(startDate);
+    courseStart.setHours(0, 0, 0, 0);
+    return courseStart >= today; // Course starts today or in the future
+  };
+
   // Fetch enrolled courses
   const fetchEnrolledCourses = useCallback(async () => {
     const token = sessionStorage.getItem("auth_token") || sessionStorage.getItem("token");
@@ -118,6 +128,12 @@ function Home() {
 
   console.log("Final isAdmin in Home:", isAdmin);
 
+  // Filter courses to show only upcoming ones (for regular users)
+  // Admin can see all courses
+  const displayedCourses = isAdmin
+    ? courses
+    : courses.filter((course) => isCourseUpcoming(course.start_date));
+
   return (
     <>
       <div className="background w-100">
@@ -129,40 +145,45 @@ function Home() {
         <OurCoreBeliefs />
       </div>
 
-      <div className="carousel-container">
-        <button
-          className="carousel-control-prev"
-          type="button"
-          onClick={scrollPrev}
-        >
-          <ArrowSVGL className="svgCarouselArrowCourse" />
-        </button>
+      {/* Courses Section with Header */}
+      <div className="courses-section">
+        <h2 className="courses-section-title">Enroll for Incoming Courses</h2>
+        
+        <div className="carousel-container">
+          <button
+            className="carousel-control-prev"
+            type="button"
+            onClick={scrollPrev}
+          >
+            <ArrowSVGL className="svgCarouselArrowCourse" />
+          </button>
 
-        <div className="carousel-wrapper" ref={carouselRef}>
-          {courses.map((course) => (
-            <CourseCard
-              key={course.id}
-              image={course.image_url || "/default-course.jpg"}
-              title={course.course_name}
-              description={course.description}
-              duration={`${course.start_date} - ${course.end_date}`}
-              price={`€${course.fee}`}
-              discount=""
-              places={`${course.places_left} places left`}
-              onDetailsClick={() => openDetails(course)}
-              isAdmin={isAdmin}
-              courseId={course.id}
-            />
-          ))}
+          <div className="carousel-wrapper" ref={carouselRef}>
+            {displayedCourses.map((course) => (
+              <CourseCard
+                key={course.id}
+                image={course.image_url || "/default-course.jpg"}
+                title={course.course_name}
+                description={course.description}
+                duration={`${course.start_date} - ${course.end_date}`}
+                price={`€${course.fee}`}
+                discount=""
+                places={`${course.places_left} places left`}
+                onDetailsClick={() => openDetails(course)}
+                isAdmin={isAdmin}
+                courseId={course.id}
+              />
+            ))}
+          </div>
+
+          <button
+            className="carousel-control-next"
+            type="button"
+            onClick={scrollNext}
+          >
+            <ArrowSVGL className="svgCarouselArrowCourse" />
+          </button>
         </div>
-
-        <button
-          className="carousel-control-next"
-          type="button"
-          onClick={scrollNext}
-        >
-          <ArrowSVGL className="svgCarouselArrowCourse" />
-        </button>
       </div>
 
       <VisitorCounter />

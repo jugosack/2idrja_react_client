@@ -4,6 +4,7 @@ import axios from 'axios';
 import './Dashboard.css';
 import Details from './HTMLdetails';
 import ReviewModal from '../ReviewModal';
+import Inbox from './Inbox';
 
 const Dashboard = () => {
   const [userData, setUserData] = useState(null);
@@ -173,6 +174,91 @@ const Dashboard = () => {
     return `${diffDays} Days left to start`;
   };
 
+  // --- Visual helpers for the redesigned course cards (no data logic changed) ---
+
+  const shortDaysLeft = (endDate) => {
+    if (!endDate) return '';
+    const todayCalc = new Date();
+    todayCalc.setHours(0, 0, 0, 0);
+    const end = new Date(endDate);
+    end.setHours(0, 0, 0, 0);
+    const diffDays = Math.ceil((end - todayCalc) / (1000 * 60 * 60 * 24));
+
+    if (diffDays < 0) return '';
+    if (diffDays === 0) return 'Ends today';
+    if (diffDays === 1) return '1 day left';
+    return `${diffDays} days left`;
+  };
+
+  const shortDaysUntilStart = (startDate) => {
+    if (!startDate) return '';
+    const todayCalc = new Date();
+    todayCalc.setHours(0, 0, 0, 0);
+    const start = new Date(startDate);
+    start.setHours(0, 0, 0, 0);
+    const diffDays = Math.ceil((start - todayCalc) / (1000 * 60 * 60 * 24));
+
+    if (diffDays < 0) return '';
+    if (diffDays === 0) return 'Starts today';
+    if (diffDays === 1) return 'Starts tomorrow';
+    return `Starts in ${diffDays} days`;
+  };
+
+  const calculateProgressPercent = (courseData) => {
+    if (!courseData.start_date || !courseData.end_date) return null;
+    const start = new Date(courseData.start_date);
+    const end = new Date(courseData.end_date);
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+      return null;
+    }
+    start.setHours(0, 0, 0, 0);
+    end.setHours(0, 0, 0, 0);
+    const todayCalc = new Date();
+    todayCalc.setHours(0, 0, 0, 0);
+
+    if (todayCalc < start) return 0;
+    if (todayCalc >= end) return 100;
+
+    const total = end - start;
+    if (total <= 0) return 100;
+    const elapsed = todayCalc - start;
+    const percent = Math.round((elapsed / total) * 100);
+    return Math.min(99, Math.max(1, percent));
+  };
+
+  const buildCourseMeta = (courseData) => {
+    const lessons = courseData.lessons_count
+      ?? courseData.lessons
+      ?? courseData.number_of_lessons;
+    const mentor = courseData.mentor_name
+      ?? courseData.mentor
+      ?? courseData.instructor_name
+      ?? courseData.instructor
+      ?? courseData.teacher_name;
+
+    const parts = [];
+    if (lessons) parts.push(`${lessons} lessons`);
+    if (mentor) parts.push(`Mentor: ${mentor}`);
+    if (parts.length > 0) return parts.join(' · ');
+
+    // Fallback when the API has no lessons/mentor fields: show the course window
+    const shortMonths = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ];
+    const shortFmt = (dateString) => {
+      if (!dateString) return '';
+      const d = new Date(dateString);
+      if (Number.isNaN(d.getTime())) return '';
+      return `${shortMonths[d.getMonth()]} ${d.getFullYear()}`;
+    };
+    const startText = shortFmt(courseData.start_date);
+    const endText = shortFmt(courseData.end_date);
+    if (startText && endText) return `${startText} – ${endText}`;
+    if (startText) return `Starts ${startText}`;
+    return 'Enrolled course';
+  };
+
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -315,19 +401,12 @@ const Dashboard = () => {
     ]
     : [];
 
-  const inboxMessages = [
-    { sender: 'Stefan', message: 'Hey, tell me about this...' },
-    { sender: 'Marko', message: 'Hey, tell me about this...' },
-    { sender: 'Ivan', message: 'Hey, tell me about this...' },
-    { sender: 'Anastasija', message: 'Hey, tell me about this...' },
+  const filterOptions = [
+    { value: 'all', label: 'All' },
+    { value: 'ongoing', label: 'Ongoing' },
+    { value: 'upcoming', label: 'Upcoming' },
+    { value: 'past', label: 'Past' },
   ];
-
-  const categoryLabels = {
-    ongoing: 'Ongoing Courses',
-    past: 'Past Courses',
-    upcoming: 'Upcoming Courses',
-    all: 'All Enrolled Courses',
-  };
 
   // Handle review submission
   const handleReviewSubmit = async (reviewData) => {
@@ -367,6 +446,28 @@ const Dashboard = () => {
     setReviewCourse(null);
   };
 
+  const isNextDisabled = (() => {
+    if (selectedCategory === 'ongoing') {
+      return courseIndex + coursesPerPage >= ongoingCourses.length;
+    }
+    if (selectedCategory === 'past') {
+      return courseIndex + coursesPerPage >= pastCourses.length;
+    }
+    if (selectedCategory === 'upcoming') {
+      return courseIndex + coursesPerPage >= upcomingCourses.length;
+    }
+    if (selectedCategory === 'all') {
+      const allCourses = [
+        ...ongoingCourses,
+        ...upcomingCourses,
+        ...pastCourses,
+        ...otherCourses,
+      ];
+      return courseIndex + coursesPerPage >= allCourses.length;
+    }
+    return true;
+  })();
+
   return (
     <div className="dashboard-container">
       <div className="navbar-dashboard">
@@ -380,156 +481,201 @@ const Dashboard = () => {
           <a href="#courses">Courses</a>
           <a href="#settings">Settings</a>
         </div>
-        <div className="navbar-icons">
-          <button type="button" className="icon-btn">
-            🔍
-          </button>
-          <button type="button" className="icon-btn">
-            <img src="/logo192.png" alt="Profile" className="profile-icon" />
-          </button>
-        </div>
       </div>
 
       <div className="main-content">
-        <div className="profile-section">
-          <div className="profile-left">
-            <img
-              src={userData?.avatar_url || '/logo192.png'}
-              alt="Profile"
-              className="profile-pic"
-            />
-            <div className="icon-group">
-              <button type="button" className="icon-btn">
-                ✉️
-              </button>
-              <button type="button" className="icon-btn">
-                🎥
-              </button>
+        <div className="profile-section ps-card">
+          <div className="ps-top">
+            <div className="ps-avatar-wrap">
+              <img
+                src={userData?.avatar_url || '/logo192.png'}
+                alt="Profile"
+                className="ps-avatar"
+              />
+              <span className="ps-status-dot" title="Active" />
             </div>
-            <div className="time-slots">
-              <h3>Time Slots</h3>
-              <button type="button" className="month-btn">
-                May 2025
-              </button>
-            </div>
-          </div>
-          <div className="profile-right">
-            <div className="profile-info">
-              <h2>
+            <div className="ps-identity">
+              <h2 className="ps-name">
                 {userData
                   ? `${userData.first_name} ${userData.last_name}`
                   : 'Loading...'}
               </h2>
-              <p className="job-title">Student </p>
+              <p className="ps-role">Student</p>
+            </div>
+          </div>
+
+          <div className="ps-bottom">
+            <div className="ps-actions">
+              <button
+                type="button"
+                className="ps-action-btn"
+                aria-label="Messages"
+              >
+                <i className="fas fa-envelope" />
+              </button>
+              <button
+                type="button"
+                className="ps-action-btn"
+                aria-label="Video call"
+              >
+                <i className="fas fa-video" />
+              </button>
+            </div>
+            <div className="ps-timeslots">
+              <span className="ps-label">Time Slots</span>
+              <button type="button" className="ps-month-btn">
+                <i className="far fa-calendar" />
+                {' '}
+                May 2025
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="ongoing-courses">
-          <div className="dropdown-wrapper">
-            <span className="category-label">
-              {categoryLabels[selectedCategory]}
-            </span>
-            <div className="arrow-only-select-wrapper">
-              <select
-                className={`arrow-only-select select-${selectedCategory}`}
-                value={selectedCategory}
-                onChange={(e) => {
-                  setSelectedCategory(e.target.value);
-                  setCourseIndex(0);
-                }}
+        <div className="ongoing-courses ec-section">
+          <div className="ec-header">
+            <div className="ec-heading">
+              <h2 className="ec-title">Enrolled Courses</h2>
+            </div>
+
+            <div className="ec-filters">
+              {filterOptions.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  className={`ec-pill${
+                    option.value === 'past' ? ' ec-pill-past' : ''
+                  }${
+                    selectedCategory === option.value ? ' ec-pill-active' : ''
+                  }`}
+                  onClick={() => {
+                    setSelectedCategory(option.value);
+                    setCourseIndex(0);
+                  }}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="ec-nav">
+              <button
+                type="button"
+                className="ec-nav-btn"
+                onClick={handlePrevCourses}
+                disabled={courseIndex === 0}
+                aria-label="Previous courses"
               >
-                <option value="all">All Enrolled Courses</option>
-                <option value="ongoing">Ongoing Courses</option>
-                <option value="upcoming">Upcoming Courses</option>
-                <option value="past">Past Courses</option>
-              </select>
-              <i className="fas fa-chevron-down custom-arrow-icon" />
+                <i className="fas fa-chevron-left" />
+              </button>
+              <button
+                type="button"
+                className="ec-nav-btn"
+                onClick={handleNextCourses}
+                disabled={isNextDisabled}
+                aria-label="Next courses"
+              >
+                <i className="fas fa-chevron-right" />
+              </button>
             </div>
           </div>
 
-          <div className="course-navigation">
-            <button
-              type="button"
-              onClick={handlePrevCourses}
-              className="nav-arrow"
-              disabled={courseIndex === 0}
-            >
-              ◀
-            </button>
+          <div className="ec-cards">
+            {(() => {
+              if (loading) {
+                return <div className="ec-empty">Loading courses...</div>;
+              }
+              if (visibleCourses.length === 0) {
+                const categoryTextMap = {
+                  ongoing: 'ongoing',
+                  past: 'past',
+                  upcoming: 'upcoming',
+                  all: 'enrolled',
+                };
+                const categoryText = categoryTextMap[selectedCategory] || 'courses';
+                return (
+                  <div className="ec-empty">
+                    No
+                    {' '}
+                    {categoryText}
+                    {' '}
+                    courses found.
+                  </div>
+                );
+              }
+              return visibleCourses.map((course) => {
+                const courseData = course.course || course;
+                const todayDate = new Date();
+                todayDate.setHours(0, 0, 0, 0);
 
-            <div className="courses-container">
-              {(() => {
-                if (loading) {
-                  return (
-                    <div style={{ padding: '20px', textAlign: 'center' }}>
-                      Loading courses...
-                    </div>
-                  );
-                }
-                if (visibleCourses.length === 0) {
-                  const categoryTextMap = {
-                    ongoing: 'ongoing',
-                    past: 'past',
-                    upcoming: 'upcoming',
-                    all: 'enrolled',
-                  };
-                  const categoryText = categoryTextMap[selectedCategory] || 'courses';
-                  return (
-                    <div style={{ padding: '20px', textAlign: 'center' }}>
-                      No
-                      {' '}
-                      {categoryText}
-                      {' '}
-                      courses found.
-                    </div>
-                  );
-                }
-                return visibleCourses.map((course) => {
-                  const courseData = course.course || course;
-                  const todayDate = new Date();
-                  todayDate.setHours(0, 0, 0, 0);
+                const isCoursePast = courseData.end_date
+                  ? (() => {
+                    const endDate = new Date(courseData.end_date);
+                    endDate.setHours(0, 0, 0, 0);
+                    return today > endDate;
+                  })()
+                  : false;
 
-                  const isCoursePast = courseData.end_date
-                    ? (() => {
-                      const endDate = new Date(courseData.end_date);
-                      endDate.setHours(0, 0, 0, 0);
-                      return today > endDate;
-                    })()
-                    : false;
-
-                  let hasNotStarted = false;
-                  const startDateStr = courseData.start_date;
-                  if (startDateStr) {
-                    const startDate = new Date(startDateStr);
-                    if (!Number.isNaN(startDate.getTime())) {
-                      startDate.setHours(0, 0, 0, 0);
-                      hasNotStarted = todayDate < startDate;
-                    }
+                let hasNotStarted = false;
+                const startDateStr = courseData.start_date;
+                if (startDateStr) {
+                  const startDate = new Date(startDateStr);
+                  if (!Number.isNaN(startDate.getTime())) {
+                    startDate.setHours(0, 0, 0, 0);
+                    hasNotStarted = todayDate < startDate;
                   }
+                }
 
-                  let daysLeftDisplay = '';
+                const progressPercent = calculateProgressPercent(courseData);
+                const progressWidth = (() => {
+                  if (isCoursePast) return 100;
+                  if (progressPercent !== null) return progressPercent;
+                  return 0;
+                })();
+
+                let statusText = '';
+                if (!isCoursePast) {
                   if (hasNotStarted && startDateStr) {
-                    daysLeftDisplay = calculateDaysUntilStart(startDateStr);
-                  } else if (!isCoursePast && course.daysLeft) {
-                    daysLeftDisplay = course.daysLeft;
+                    statusText = shortDaysUntilStart(startDateStr);
+                  } else if (progressPercent !== null) {
+                    const left = shortDaysLeft(courseData.end_date);
+                    statusText = left
+                      ? `${progressPercent}% · ${left}`
+                      : `${progressPercent}%`;
+                  } else {
+                    statusText = course.daysLeft || 'Enrolled';
                   }
+                }
 
-                  return (
-                    <div
-                      className="course course-hover-container"
-                      key={course.id || `${course.name}-${course.month}`}
-                    >
-                      <div className="course-month">{course.month}</div>
-                      <div className="course-name">{course.name}</div>
+                return (
+                  <div
+                    className="ec-card"
+                    key={course.id || `${course.name}-${course.month}`}
+                  >
+                    <span className="ec-month">
+                      {course.month.replace(',', '')}
+                    </span>
+                    <h3 className="ec-course-name">{course.name}</h3>
+                    <p className="ec-course-meta">
+                      {buildCourseMeta(courseData)}
+                    </p>
+                    <div className="ec-progress-track">
+                      <div
+                        className="ec-progress-fill"
+                        style={{ width: `${progressWidth}%` }}
+                      />
+                    </div>
+                    <div className="ec-card-footer">
                       {isCoursePast ? (
                         <>
-                          <div className="completed-course-text">
-                            Completed course
-                          </div>
+                          <span className="ec-status ec-status-completed">
+                            <i className="fas fa-check" />
+                            {' '}
+                            Completed
+                          </span>
                           <button
                             type="button"
-                            className="review-course-btn"
+                            className="ec-btn ec-btn-primary"
                             onClick={() => {
                               setReviewCourse(courseData);
                               setShowReviewModal(true);
@@ -539,54 +685,27 @@ const Dashboard = () => {
                           </button>
                         </>
                       ) : (
-                        daysLeftDisplay && (
-                          <div className="days-left">{daysLeftDisplay}</div>
-                        )
+                        <>
+                          <span className="ec-status ec-status-progress">
+                            {statusText}
+                          </span>
+                          <button
+                            type="button"
+                            className="ec-btn ec-btn-ghost"
+                            onClick={() => {
+                              setSelectedCourse(courseData);
+                              setShowPopup(true);
+                            }}
+                          >
+                            Details
+                          </button>
+                        </>
                       )}
-                      <button
-                        type="button"
-                        className="course-info-btn"
-                        onClick={() => {
-                          setSelectedCourse(courseData);
-                          setShowPopup(true);
-                        }}
-                      >
-                        ⓘ
-                      </button>
                     </div>
-                  );
-                });
-              })()}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleNextCourses}
-              className="nav-arrow"
-              disabled={(() => {
-                if (selectedCategory === 'ongoing') {
-                  return courseIndex + coursesPerPage >= ongoingCourses.length;
-                }
-                if (selectedCategory === 'past') {
-                  return courseIndex + coursesPerPage >= pastCourses.length;
-                }
-                if (selectedCategory === 'upcoming') {
-                  return courseIndex + coursesPerPage >= upcomingCourses.length;
-                }
-                if (selectedCategory === 'all') {
-                  const allCourses = [
-                    ...ongoingCourses,
-                    ...upcomingCourses,
-                    ...pastCourses,
-                    ...otherCourses,
-                  ];
-                  return courseIndex + coursesPerPage >= allCourses.length;
-                }
-                return true;
-              })()}
-            >
-              ▶
-            </button>
+                  </div>
+                );
+              });
+            })()}
           </div>
         </div>
 
@@ -780,22 +899,8 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="inbox">
-          <h3>Inbox ✉️</h3>
-          {inboxMessages.map((msg) => (
-            <div className="message" key={msg.sender}>
-              <img src="logo192.png" alt={msg.sender} />
-              <div>
-                <div className="sender">{msg.sender}</div>
-                <div className="message-text">
-                  {msg.message}
-                  {' '}
-                  Waiting for response
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* Inbox panel — now its own reusable component (see Inbox.jsx) */}
+        <Inbox />
       </div>
 
       {showPopup && selectedCourse && (
