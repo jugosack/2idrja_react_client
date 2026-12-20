@@ -23,18 +23,21 @@ const Project = () => {
 
   return (
     <div className="d-flex flex-column w-100 py-3">
-      {/* 1st row AsprovaltaM  */}
-      <div className="d-flex flex-column flex-lg-row h-75 ps-lg-5 w-100 w-lg-auto">
-        <div className="frame d-flex flex-column col-lg-6 p-3">
-          <h1 className="mt-3 mb-3 ms-5">Asprovalta M</h1>
-          <h3 className="mb-1 mx-5">Appartment booking website</h3>
+
+      {/* ================== 1st Row — Asprovalta M ================== */}
+      <div className="d-flex flex-column flex-lg-row w-100 px-lg-5 py-3">
+        {/* TEXT SIDE */}
+        <div className="frame d-flex flex-column col-12 col-lg-6 p-3">
+          <h1 className="mt-3 mb-3 ms-lg-5">Asprovalta M</h1>
+          <h3 className="mb-1 mx-lg-5">Appartment booking website</h3>
 
           <div className="text-container">
             <div
-              className={`paragraph-content ${isExpanded.viewMoreAsprovalta ? '' : 'text-trunc-projects'
+              className={`paragraph-content ${
+                isExpanded.viewMoreAsprovalta ? '' : 'text-trunc-projects'
               }`}
             >
-              <p className="pt-3 mx-3 ">
+              <p className="pt-3 mx-3">
                 This is our first web programming project, it is a fully functional
                 platform for booking apartments in Asprovalta.
                 <br />
@@ -82,42 +85,27 @@ const Project = () => {
               </div>
             )}
           </div>
-          {/* view mre end */}
 
-          <div className="parent-container d-flex flex-column justify-content-end" style={{ height: '100%' }}>
+          {/* TAG BUTTONS */}
+          <div
+            className="parent-container d-flex flex-column justify-content-end mt-3"
+            style={{ height: '100%' }}
+          >
             <div className="button-container">
               <div>
-                <Link
-                  to="/coursesreact"
-                  className="btn custom-btn px-3 m-1 ms-3"
-                >
-                  React
-                </Link>
-                <Link
-                  to="/coursesfrontend"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  CSS
-                </Link>
+                <Link to="/coursesreact" className="btn custom-btn px-3">React</Link>
+                <Link to="/coursesfrontend" className="btn custom-btn px-3">CSS</Link>
               </div>
               <div>
-                <Link
-                  to="/coursesfrontend"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  Bootstrap
-                </Link>
-                <Link
-                  to="/coursesuiux"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  UI
-                </Link>
+                <Link to="/coursesfrontend" className="btn custom-btn px-3">Bootstrap</Link>
+                <Link to="/coursesuiux" className="btn custom-btn px-3">UI</Link>
               </div>
             </div>
           </div>
         </div>
-        <div className="col-xs-6 col-md-12 col-lg-6 p-4 image-container">
+
+        {/* IMAGE SIDE */}
+        <div className="col-12 col-lg-6 p-3 p-lg-4 image-container">
           <div className="scroll-container">
             <div className="scroll-image">
               <img className="img-fluid" src={projectimg} alt="Project" />
@@ -128,32 +116,34 @@ const Project = () => {
             </a>
           </div>
         </div>
-
       </div>
+
       <div className="divider-xs" />
 
-      {/*       2nd row Lepenec waste monitoring  */}
-      <div className="d-flex flex-column flex-lg-row w-100 py-lg-4">
-        <div className="col-12 col-lg-6 p-4 order-lg-1 order-2 image-container">
+      {/* ================== 2nd Row — Lepenec Monitoring ================== */}
+      <div className="d-flex flex-column flex-lg-row w-100 px-lg-5 py-lg-4">
+        {/* IMAGE SIDE (left on desktop) */}
+        <div className="col-12 col-lg-6 p-3 p-lg-4 order-lg-1 order-2 image-container">
           <div className="scroll-container">
             <div className="scroll-image scroll-image-lepenec">
               <img className="img-fluid unselectable" src={lepenec} alt="Lepenec river project" />
               <img className="img-fluid unselectable" src={lepenec} alt="Lepenec river project" />
             </div>
-            {/* SeeLive button on top of the scrolling images */}
             <a href="https://lepenecmonitoringsolutions.eu/" target="_blank" rel="noopener noreferrer">
               <button type="button">See Live</button>
             </a>
           </div>
         </div>
-        {/*          Second row's text           */}
-        <div className="frame d-flex flex-column col-lg-6 p-3 order-lg-2 order-1 no-padding-onSmall">
-          <h1 className="mt-3 mb-3 ms-5 ms-lg-5 pe-3 pe-lg-5">Lepenec Monitoring Solutions</h1>
-          <h3 className="mb-1 mx-5 ms-lg-5 pe-3 pe-lg-5">Flood detection and waste monitoring</h3>
+
+        {/* TEXT SIDE (right on desktop) */}
+        <div className="frame d-flex flex-column col-12 col-lg-6 p-3 order-lg-2 order-1">
+          <h1 className="mt-3 mb-3 ms-lg-5 pe-lg-5">Lepenec Monitoring Solutions</h1>
+          <h3 className="mb-1 mx-lg-5 pe-lg-5">Flood detection and waste monitoring</h3>
 
           <div className="text-container">
             <div
-              className={`paragraph-content ${isExpanded.viewMoreLepenec ? '' : 'text-trunc-projects'
+              className={`paragraph-content ${
+                isExpanded.viewMoreLepenec ? '' : 'text-trunc-projects'
               }`}
             >
               <p className="pt-3 mx-3">
@@ -173,7 +163,6 @@ const Project = () => {
                 region. Three types of vehicles will be utilized: off-road vehicles, SUVs, and
                 specialized dump trucks with cranes.
               </p>
-
             </div>
             {!isExpanded.viewMoreLepenec ? (
               <span
@@ -201,31 +190,18 @@ const Project = () => {
             )}
           </div>
 
-          <div className="parent-container d-flex flex-column justify-content-end" style={{ height: '100%' }}>
+          <div
+            className="parent-container d-flex flex-column justify-content-end mt-3"
+            style={{ height: '100%' }}
+          >
             <div className="button-container pb-3">
               <div>
-                <Link
-                  to="/coursesfrontend"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  Java Script
-                </Link>
+                <Link to="/coursesfrontend" className="btn custom-btn px-3">Java Script</Link>
               </div>
               <div>
-                <Link
-                  to="/coursesfrontend"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  CSS
-                </Link>
-                <Link
-                  to="/coursesuiux"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  UI
-                </Link>
+                <Link to="/coursesfrontend" className="btn custom-btn px-3">CSS</Link>
+                <Link to="/coursesuiux" className="btn custom-btn px-3">UI</Link>
               </div>
-
             </div>
           </div>
         </div>
@@ -233,29 +209,30 @@ const Project = () => {
 
       <div className="divider-xs" />
 
-      {/*  3rd row Programming courses  */}
-      <div className="d-flex flex-column flex-lg-row w-100 py-lg-4">
-        <div className="col-12 col-lg-6 p-4 order-2 image-container">
+      {/* ================== 3rd Row — Programming Courses ================== */}
+      <div className="d-flex flex-column flex-lg-row w-100 px-lg-5 py-lg-4">
+        {/* IMAGE SIDE (left on desktop) */}
+        <div className="col-12 col-lg-6 p-3 p-lg-4 order-lg-1 order-2 image-container">
           <div className="scroll-container">
             <div className="scroll-image scroll-image2">
               <img className="img-fluid unselectable" src={projectimg2} alt="Project" />
               <img className="img-fluid unselectable" src={projectimg2} alt="Project" />
             </div>
-            {/* SeeLive button on top of the scrolling images */}
             <a href="./" target="_blank" rel="noopener noreferrer">
               <button type="button">See Live</button>
             </a>
           </div>
         </div>
 
-        <div className="frame d-flex flex-column col-12 col-lg-6 p-3 order-1 no-padding-onSmall">
-          <h1 className="mt-3 mb-3 ms-5 ms-lg-5 pe-3 pe-lg-5">Inovation & Research</h1>
-          <h3 className="mb-1 mx-5 ms-lg-5 pe-3 pe-lg-5">Programming courses platform</h3>
+        {/* TEXT SIDE (right on desktop) */}
+        <div className="frame d-flex flex-column col-12 col-lg-6 p-3 order-lg-2 order-1">
+          <h1 className="mt-3 mb-3 ms-lg-5 pe-lg-5">Inovation & Research</h1>
+          <h3 className="mb-1 mx-lg-5 pe-lg-5">Programming courses platform</h3>
 
-          {/*      3rd row's text, Programming courses  */}
           <div className="text-container">
             <div
-              className={`paragraph-content ${isExpanded.viewMoreCourses ? '' : 'text-trunc-projects'
+              className={`paragraph-content ${
+                isExpanded.viewMoreCourses ? '' : 'text-trunc-projects'
               }`}
             >
               <p className="pt-3 mx-3">
@@ -284,7 +261,7 @@ const Project = () => {
                 role="button"
                 tabIndex="0"
                 onClick={() => handleToggle('viewMoreCourses')}
-                onKeyDown={(e) => e.key === 'Enter' && handleToggle()}
+                onKeyDown={(e) => e.key === 'Enter' && handleToggle('viewMoreCourses')}
               >
                 ... View More
               </span>
@@ -303,37 +280,19 @@ const Project = () => {
             )}
           </div>
 
-          <div className="parent-container d-flex flex-column justify-content-end" style={{ height: '100%' }}>
+          <div
+            className="parent-container d-flex flex-column justify-content-end mt-3"
+            style={{ height: '100%' }}
+          >
             <div className="button-container pb-3">
               <div>
-                <Link
-                  to="/coursesreact"
-                  className="btn custom-btn px-3 m-1 ms-3"
-                >
-                  React
-                </Link>
-                <Link
-                  to="/coursesfrontend"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  Java Script
-                </Link>
+                <Link to="/coursesreact" className="btn custom-btn px-3">React</Link>
+                <Link to="/coursesfrontend" className="btn custom-btn px-3">Java Script</Link>
               </div>
               <div>
-                <Link
-                  to="/coursesfrontend"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  CSS
-                </Link>
-                <Link
-                  to="/coursesuiux"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  UI
-                </Link>
+                <Link to="/coursesfrontend" className="btn custom-btn px-3">CSS</Link>
+                <Link to="/coursesuiux" className="btn custom-btn px-3">UI</Link>
               </div>
-
             </div>
           </div>
         </div>
@@ -341,28 +300,17 @@ const Project = () => {
 
       <div className="divider-xs" />
 
-      {/*              4th row Fake clotes shop        */}
-      <div className="d-flex flex-column flex-lg-row w-100 p-md-1">
-        {/*            Fourth row's scrolling image    */}
-        <div className="col-xs-6 col-md-12 col-lg-6 p-4 image-container order-lg-1 order-2">
-          <div className="scroll-container">
-            <div className="scroll-image scroll-image3">
-              <img className="img-fluid" src={fakeClothesShop} alt="Project" />
-              <img className="img-fluid" src={fakeClothesShop} alt="Project" />
-            </div>
-            <a href="https://fakestoreapi-898e.onrender.com/" target="_blank" rel="noopener noreferrer">
-              <button type="button">See Live</button>
-            </a>
-          </div>
-        </div>
-        {/*             Fourth row's text              */}
-        <div className="frame d-flex flex-column col-lg-6 p-3 order-lg-2 order-1">
-          <h1 className="mt-3 mb-3 ms-5">Fake Clothing Shop</h1>
-          <h3 className="mb-1 mx-5">clothes e-commerce platform</h3>
+      {/* ================== 4th Row — Fake Clothing Shop ================== */}
+      <div className="d-flex flex-column flex-lg-row w-100 px-lg-5 py-3">
+        {/* TEXT SIDE */}
+        <div className="frame d-flex flex-column col-12 col-lg-6 p-3 order-lg-1 order-1">
+          <h1 className="mt-3 mb-3 ms-lg-5">Fake Clothing Shop</h1>
+          <h3 className="mb-1 mx-lg-5">clothes e-commerce platform</h3>
 
           <div className="text-container">
             <div
-              className={`paragraph-content ${isExpanded.instructor3 ? '' : 'text-trunc-projects'
+              className={`paragraph-content ${
+                isExpanded.instructor3 ? '' : 'text-trunc-projects'
               }`}
             >
               <p className="pt-3 mx-3">
@@ -370,7 +318,7 @@ const Project = () => {
                 It was one of the early days projects made by past students.
                 <br />
                 <br />
-                It has a minimalist look. In the search box you can type &quot;men&quot; , &quot;women&quot; and
+                It has a minimalist look. In the search box you can type &quot;men&quot;, &quot;women&quot; and
                 &quot;jewelry&quot; to browse those categories of clothing. Clicking on the item leads to a
                 page that shows more details about that item of clothing.
                 <br />
@@ -402,35 +350,36 @@ const Project = () => {
             )}
           </div>
 
-          <div className="parent-container d-flex flex-column justify-content-end" style={{ height: '100%' }}>
+          <div
+            className="parent-container d-flex flex-column justify-content-end mt-3"
+            style={{ height: '100%' }}
+          >
             <div className="button-container">
               <div>
-                <Link
-                  to="/coursesreact"
-                  className="btn custom-btn px-3 m-1 ms-3"
-                >
-                  React
-                </Link>
-                <Link
-                  to="/coursesfrontend"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  CSS
-                </Link>
+                <Link to="/coursesreact" className="btn custom-btn px-3">React</Link>
+                <Link to="/coursesfrontend" className="btn custom-btn px-3">CSS</Link>
               </div>
               <div>
-                <Link
-                  to="/coursesfrontend"
-                  className="btn custom-btn px-3 m-1"
-                >
-                  Bootstrap
-                </Link>
+                <Link to="/coursesfrontend" className="btn custom-btn px-3">Bootstrap</Link>
               </div>
             </div>
           </div>
         </div>
 
+        {/* IMAGE SIDE */}
+        <div className="col-12 col-lg-6 p-3 p-lg-4 order-lg-2 order-2 image-container">
+          <div className="scroll-container">
+            <div className="scroll-image scroll-image3">
+              <img className="img-fluid" src={fakeClothesShop} alt="Project" />
+              <img className="img-fluid" src={fakeClothesShop} alt="Project" />
+            </div>
+            <a href="https://fakestoreapi-898e.onrender.com/" target="_blank" rel="noopener noreferrer">
+              <button type="button">See Live</button>
+            </a>
+          </div>
+        </div>
       </div>
+
     </div>
   );
 };

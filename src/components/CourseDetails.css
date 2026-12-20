@@ -1,3 +1,15 @@
+/* ============================================================
+   COURSE DETAILS PAGE — FULL RESPONSIVE CSS
+   Breakpoints:
+     xs  : < 480px   (small phones)
+     sm  : 480–767px (large phones)
+     md  : 768–991px (tablets)
+     lg  : 992–1199px (small desktops)
+     xl  : 1200px+  (large desktops)
+   ============================================================ */
+
+/* ─── INSTRUCTOR IMAGE ─────────────────────────────────────── */
+
 .course-details-page .instructor-image-container {
   min-height: 280px;
   max-height: none;
@@ -13,19 +25,10 @@
   border-radius: 8px;
 }
 
-@media (max-width: 991px) {
-  .course-details-page .instructor-image-container {
-    min-height: 220px;
-  }
-}
+/* ─── HERO IMAGE WRAPPER (base) ────────────────────────────── */
 
-/* HERO - split media/text */
-.hero-card-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 1.5rem;
-  align-items: center;
-}
+/* Kept above the more specific ".hero-card-media/.hero-card-grid
+   .course-hero-image-wrapper" rules (stylelint: no-descending-specificity). */
 
 .course-hero-image-wrapper {
   width: 100%;
@@ -41,12 +44,13 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
-@media (max-width: 992px) {
-  .course-hero-split {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    padding: 1.25rem 1rem;
-  }
+/* ─── HERO CARD GRID ───────────────────────────────────────── */
+
+.hero-card-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
 }
 
 .hero-card-media {
@@ -57,24 +61,6 @@
   height: 280px;
   min-height: 220px;
   max-height: 380px;
-}
-
-.course-hero-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-}
-
-/* Top-stacked hero variant */
-.course-hero-top .course-hero-image-wrapper {
-  aspect-ratio: 16 / 9;
-  max-height: 420px;
-  height: 300px;
-  min-height: 220px;
-  border-radius: 12px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
 }
 
 .hero-card-content {
@@ -91,23 +77,32 @@
   height: 100%;
 }
 
-/* Make text column match image height */
+/* Match image column height to text column */
 .hero-card-grid .course-hero-image-wrapper {
   height: 100%;
 }
 
-@media (max-width: 992px) {
-  .hero-card-grid {
-    grid-template-columns: 1fr;
-  }
+/* ─── HERO IMAGE ───────────────────────────────────────────── */
 
-  .course-hero-card {
-    padding: 18px;
-    margin-top: 16px;
-  }
+.course-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
 }
 
-/* Make hero text block visually match cards */
+/* Top-stacked hero variant */
+.course-hero-top .course-hero-image-wrapper {
+  aspect-ratio: 16 / 9;
+  max-height: 420px;
+  height: 300px;
+  min-height: 220px;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* ─── HERO CARD ────────────────────────────────────────────── */
 
 .course-hero-card {
   background: #fff;
@@ -127,6 +122,8 @@
   margin: 0 auto;
 }
 
+/* ─── COURSE HEADER / TITLE ────────────────────────────────── */
+
 .course-details-page .course-header {
   padding: 24px 0 0 0;
 }
@@ -135,15 +132,18 @@
   font-size: 2rem;
   font-weight: 800;
   margin: 0;
+  line-height: 1.25;
 }
 
 .course-details-page .course-subtitle {
   margin-top: 6px;
   font-size: 1.1rem;
   color: #374151;
+  line-height: 1.5;
 }
 
-/* KEY FACTS (legacy support) */
+/* ─── KEY FACTS ────────────────────────────────────────────── */
+
 .course-details-page .key-facts .fact-card {
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -168,7 +168,8 @@
   justify-content: center;
 }
 
-/* SECTIONS */
+/* ─── SECTIONS ─────────────────────────────────────────────── */
+
 .course-details-page .course-section {
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -193,7 +194,8 @@
   color: #1f2937;
 }
 
-/* Instructor spacing fix */
+/* ─── INSTRUCTOR LAYOUT ────────────────────────────────────── */
+
 .course-details-page .instructor-text-content {
   padding-left: 1rem;
   margin-left: 0.5rem;
@@ -214,7 +216,23 @@
   margin-right: 0.75rem;
 }
 
-/* Alternating alignment for instructors */
+/* Base rule first, then the more specific odd/even rules below */
+.course-details-page .instructor-meta {
+  margin-top: 6px;
+}
+
+/* Odd instructors – left aligned */
+.course-details-page .instructor-section:nth-child(odd) .instructor-text-content h3,
+.course-details-page .instructor-section:nth-child(odd) .instructor-text-content .instructor-meta {
+  text-align: left !important;
+}
+
+/* Even instructors – right aligned */
+.course-details-page .instructor-section:nth-child(even) .instructor-text-content h3,
+.course-details-page .instructor-section:nth-child(even) .instructor-text-content .instructor-meta {
+  text-align: right !important;
+}
+
 .course-details-page .instructor-chip {
   display: inline-flex;
   align-items: center;
@@ -227,54 +245,7 @@
   border: 1px solid #e5e7eb;
 }
 
-.course-details-page .instructor-meta {
-  margin-top: 6px;
-}
-
-/* Odd instructors (1st, 3rd, 5th...) - left aligned and closer to picture */
-.course-details-page .instructor-section:nth-child(odd) .instructor-text-content h3 {
-  text-align: left !important;
-}
-
-.course-details-page .instructor-section:nth-child(odd) .instructor-text-content .instructor-meta {
-  text-align: left !important;
-}
-
-/* Even instructors (2nd, 4th, 6th...) - right aligned */
-.course-details-page .instructor-section:nth-child(even) .instructor-text-content h3 {
-  text-align: right !important;
-}
-
-.course-details-page .instructor-section:nth-child(even) .instructor-text-content .instructor-meta {
-  text-align: right !important;
-}
-
-/* Instructor tag/chip */
-
-.course-details-page .text-truncated-mobile {
-  display: block;
-  overflow: visible;
-}
-
-@media (max-width: 768px) {
-  .course-details-page .text-truncated-mobile {
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    line-clamp: 5;
-  }
-}
-
-.course-details-page .toggle-text-inline {
-  color: #0d6efd;
-  cursor: pointer;
-  user-select: none;
-}
-
-.course-details-page .toggle-text-container {
-  margin-top: 8px;
-}
+/* ─── META BAR CHIPS ───────────────────────────────────────── */
 
 .course-details-page .course-meta-bar .chip {
   display: inline-flex;
@@ -301,7 +272,8 @@
   font-size: 0.8rem;
 }
 
-/* Course Price below image */
+/* ─── PRICE BADGE (below image) ────────────────────────────── */
+
 .course-details-page .course-price-below-image {
   margin-top: 16px;
   display: flex;
@@ -337,22 +309,8 @@
   letter-spacing: 0.3px;
 }
 
-@media (max-width: 768px) {
-  .course-details-page .course-price-below-image {
-    margin-top: 12px;
-  }
+/* ─── PRICING CARD (subtle) ────────────────────────────────── */
 
-  .course-details-page .price-badge {
-    padding: 10px 16px;
-    font-size: 0.9rem;
-  }
-
-  .course-details-page .price-text {
-    font-size: 0.85rem;
-  }
-}
-
-/* Course Pricing Section - Subtle Version */
 .course-details-page .pricing-card-subtle {
   background: #f8fafc;
   border: 2px solid #e2e8f0;
@@ -402,11 +360,245 @@
   max-width: 300px;
 }
 
-@media (max-width: 768px) {
+/* ─── TOGGLE / READ MORE ───────────────────────────────────── */
+
+.course-details-page .text-truncated-mobile {
+  display: block;
+  overflow: visible;
+}
+
+.course-details-page .toggle-text-inline {
+  color: #0d6efd;
+  cursor: pointer;
+  user-select: none;
+}
+
+.course-details-page .toggle-text-container {
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 2px;
+}
+
+/* ============================================================
+   RESPONSIVE — LG  (992px – 1199px)
+   ============================================================ */
+@media (max-width: 1199px) {
+  .course-details-page .course-title {
+    font-size: 1.85rem;
+  }
+
+  .course-details-page .pricing-amount-subtle {
+    font-size: 1.6rem;
+  }
+
+  .hero-card-media .course-hero-image-wrapper {
+    height: 260px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — MD  (768px – 991px)  tablets
+   ============================================================ */
+@media (max-width: 991px) {
+  /* Hero grid: single column */
+  .hero-card-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .hero-card-content {
+    height: auto;
+  }
+
+  /* Image wrapper back to ratio-based height */
+  .hero-card-grid .course-hero-image-wrapper,
+  .hero-card-media .course-hero-image-wrapper {
+    height: auto;
+    min-height: 220px;
+    max-height: 340px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .course-hero-split {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .course-hero-card {
+    padding: 18px;
+    margin-top: 16px;
+  }
+
+  .course-details-page .course-hero-content {
+    padding: 60px 20px;
+  }
+
+  .course-details-page .instructor-image-container {
+    min-height: 220px;
+  }
+
+  .course-details-page .course-title {
+    font-size: 1.65rem;
+  }
+
+  .course-details-page .course-subtitle {
+    font-size: 1rem;
+  }
+
+  .course-details-page .section-title {
+    font-size: 1.35rem;
+  }
+
+  .course-details-page .course-section {
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  /* Instructor: remove alternating padding extremes on tablet */
+  .course-details-page .instructor-section:nth-child(odd) .instructor-text-content,
+  .course-details-page .instructor-section:nth-child(even) .instructor-text-content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .course-details-page .pricing-content {
+    gap: 16px;
+  }
+
+  .course-details-page .pricing-amount-subtle {
+    font-size: 1.5rem;
+  }
+
+  .course-details-page .pricing-description-subtle {
+    max-width: 240px;
+  }
+
+  /* Meta bar chips wrap naturally */
+  .course-details-page .course-meta-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — SM  (480px – 767px)  large phones
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Image box nudged left (first, before the more specific
+     ".hero-card-media/.course-hero-top .course-hero-image-wrapper" rules) */
+  .course-hero-image-wrapper,
+  .hero-card-media .course-hero-image-wrapper {
+    margin-left: -8px;
+  }
+
+  .hero-card-grid {
+    gap: 1rem;
+  }
+
+  .hero-card-media .course-hero-image-wrapper {
+    min-height: 180px;
+    max-height: 280px;
+  }
+
+  .course-hero-card {
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 12px;
+  }
+
+  .course-details-page .course-hero-content {
+    padding: 40px 16px;
+  }
+
+  .course-details-page .course-header {
+    padding-top: 16px;
+  }
+
+  .course-details-page .course-title {
+    font-size: 1.45rem;
+  }
+
+  .course-details-page .course-subtitle {
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+
+  .course-details-page .section-title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .course-details-page .paragraph-lead {
+    font-size: 0.975rem;
+    line-height: 1.75;
+  }
+
+  .course-details-page .course-section {
+    padding: 16px;
+    margin-top: 16px;
+    border-radius: 8px;
+  }
+
+  /* Truncate long instructor bios on mobile */
+  .course-details-page .text-truncated-mobile {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-clamp: 5;
+  }
+
+  /* Instructor: stack and centre on small screens */
+  .course-details-page .instructor-section:nth-child(odd) .instructor-text-content h3,
+  .course-details-page .instructor-section:nth-child(odd) .instructor-text-content .instructor-meta,
+  .course-details-page .instructor-section:nth-child(even) .instructor-text-content h3,
+  .course-details-page .instructor-section:nth-child(even) .instructor-text-content .instructor-meta {
+    text-align: left !important;
+  }
+
+  .course-details-page .instructor-section:nth-child(odd) .instructor-text-content,
+  .course-details-page .instructor-section:nth-child(even) .instructor-text-content {
+    padding: 0.75rem 0;
+    margin: 0;
+  }
+
+  /* Key facts grid adjustments */
+  .course-details-page .key-facts .fact-card {
+    padding: 12px;
+  }
+
+  .course-details-page .key-facts .fact-value {
+    font-size: 1rem;
+  }
+
+  /* Price badge */
+  .course-details-page .course-price-below-image {
+    margin-top: 12px;
+  }
+
+  .course-details-page .price-badge {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    gap: 6px;
+  }
+
+  .course-details-page .price-icon {
+    font-size: 1rem;
+  }
+
+  .course-details-page .price-text {
+    font-size: 0.85rem;
+  }
+
+  /* Pricing card: stack vertically */
   .course-details-page .pricing-content {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
   }
 
   .course-details-page .pricing-description-subtle {
@@ -414,6 +606,148 @@
   }
 
   .course-details-page .pricing-amount-subtle {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
+  }
+
+  .course-details-page .pricing-card-subtle {
+    padding: 18px;
+  }
+
+  /* Meta bar */
+  .course-details-page .course-meta-bar .chip {
+    font-size: 0.82rem;
+    padding: 5px 10px;
+  }
+
+  /* Top-stacked hero */
+  .course-hero-top .course-hero-image-wrapper {
+    height: auto;
+    min-height: 180px;
+    max-height: 280px;
+  }
+
+  /* View more button nudged left */
+  .course-details-page .toggle-text-container {
+    padding-left: 0;
+    margin-left: -4px;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — XS  (< 480px)  small phones
+   ============================================================ */
+@media (max-width: 479px) {
+  .hero-card-media .course-hero-image-wrapper {
+    min-height: 160px;
+    max-height: 240px;
+  }
+
+  .course-hero-card {
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .course-details-page .course-hero-content {
+    padding: 28px 14px;
+  }
+
+  .course-details-page .course-header {
+    padding-top: 12px;
+  }
+
+  .course-details-page .course-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .course-details-page .course-subtitle {
+    font-size: 0.875rem;
+    margin-top: 4px;
+  }
+
+  .course-details-page .section-title {
+    font-size: 1.1rem;
+  }
+
+  .course-details-page .paragraph-lead {
+    font-size: 0.925rem;
+    line-height: 1.7;
+  }
+
+  .course-details-page .course-section {
+    padding: 14px;
+    margin-top: 12px;
+  }
+
+  /* Key facts: tighter */
+  .course-details-page .key-facts .fact-card {
+    padding: 10px;
+  }
+
+  .course-details-page .key-facts .fact-label {
+    font-size: 0.78rem;
+  }
+
+  .course-details-page .key-facts .fact-value {
+    font-size: 0.95rem;
+  }
+
+  /* Instructor image: shorter on tiny screens */
+  .course-details-page .instructor-image-container {
+    min-height: 160px;
+  }
+
+  /* Instructor chip */
+  .course-details-page .instructor-chip {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+  }
+
+  /* Price badge */
+  .course-details-page .price-badge {
+    padding: 9px 14px;
+    font-size: 0.82rem;
+    border-radius: 20px;
+  }
+
+  /* Pricing card */
+  .course-details-page .pricing-card-subtle {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .course-details-page .pricing-amount-subtle {
+    font-size: 1.25rem;
+  }
+
+  .course-details-page .pricing-label-subtle {
+    font-size: 0.8rem;
+  }
+
+  .course-details-page .pricing-description-subtle {
+    font-size: 0.82rem;
+  }
+
+  /* Meta bar chips */
+  .course-details-page .course-meta-bar .chip {
+    font-size: 0.78rem;
+    padding: 4px 9px;
+  }
+
+  .course-details-page .course-meta-bar .chip-price::before {
+    font-size: 0.72rem;
+  }
+
+  /* Top-stacked hero */
+  .course-hero-top .course-hero-image-wrapper {
+    min-height: 140px;
+    max-height: 210px;
+  }
+
+  /* Enroll button full-width on tiny phones */
+  .course-details-page .enroll-btn {
+    width: 100%;
   }
 }

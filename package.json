@@ -54,7 +54,6 @@
     "@babel/preset-env": "^7.26.0",
     "@babel/preset-react": "^7.25.9",
     "autoprefixer": "^10.4.21",
-    "baseline-browser-mapping": "^2.9.16",
     "css-loader": "^7.1.2",
     "eslint": "^7.32.0",
     "eslint-config-airbnb": "^18.2.1",
@@ -69,7 +68,7 @@
     "sass-loader": "^16.0.3",
     "stylelint": "^13.13.1",
     "stylelint-config-standard": "^21.0.0",
-    "stylelint-csstree-validator": "^1.9.0",
+    "stylelint-csstree-validator": "^3.1.0",
     "stylelint-scss": "^3.21.0",
     "tailwindcss": "^4.1.11"
   }

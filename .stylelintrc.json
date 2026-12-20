@@ -15,7 +15,9 @@
         ]
       }
     ],
-    "csstree/validator": true
+    "csstree/validator": {
+      "syntaxExtensions": ["sass"]
+    }
   },
   "ignoreFiles": [
     "build/**",

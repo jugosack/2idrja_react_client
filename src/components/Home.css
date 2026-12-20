@@ -437,3 +437,31 @@
 .fs-2 {
   font-size: 1.5rem;
 }
+
+/* Courses Section */
+.courses-section {
+  padding-top: 40px;
+  padding-bottom: 20px;
+}
+
+.courses-section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+  padding: 0 20px;
+}
+
+/* Responsive adjustments for the title */
+@media (max-width: 768px) {
+  .courses-section-title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .courses-section-title {
+    font-size: 1.5rem;
+  }
+}

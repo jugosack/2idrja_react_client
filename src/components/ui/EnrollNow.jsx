@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import axios from 'axios';
-import EnrollmentPopup from './EnrollmentPopup'; // ✅ додадено
+import EnrollmentPopup from './EnrollmentPopup';
 import './EnrollNow.css';
 
 const EnrollNow = ({ course, onClose, onEnrollSuccess }) => {
@@ -14,10 +14,11 @@ const EnrollNow = ({ course, onClose, onEnrollSuccess }) => {
 
   const [loading] = useState(false);
   const [success] = useState(false);
-  const [fetchingUser, setFetchingUser] = useState(true); // loading current_user
+  const [fetchingUser, setFetchingUser] = useState(true);
   const [error, setError] = useState('');
 
-  const [isPopupOpen, setPopupOpen] = useState(false); // ✅ додадено
+  const [isPopupOpen, setPopupOpen] = useState(false);
+  const [paymentSuccessful, setPaymentSuccessful] = useState(false); // ✅ Track if payment succeeded
 
   // Close on ESC
   useEffect(() => {
@@ -34,7 +35,6 @@ const EnrollNow = ({ course, onClose, onEnrollSuccess }) => {
       setError('');
       setFetchingUser(true);
       try {
-        // Prefer 'auth_token', fallback to 'token'
         const token = sessionStorage.getItem('auth_token') || sessionStorage.getItem('token');
 
         if (!token) {
@@ -46,7 +46,7 @@ const EnrollNow = ({ course, onClose, onEnrollSuccess }) => {
           headers: { Authorization: `Bearer ${token}` },
         });
 
-        const u = res.data; // { id, email, first_name, last_name, mobile_number, ... }
+        const u = res.data;
         setFormData({
           firstName: u.first_name || '',
           lastName: u.last_name || '',
@@ -67,7 +67,6 @@ const EnrollNow = ({ course, onClose, onEnrollSuccess }) => {
     run();
   }, []);
 
-  // ✅ само отвори попап (НЕ праќај enrollment уште)
   const handleSubmit = (e) => {
     e.preventDefault();
     if (course.places_left === 0) return;
@@ -83,6 +82,29 @@ const EnrollNow = ({ course, onClose, onEnrollSuccess }) => {
       e.preventDefault();
       onClose();
     }
+  };
+
+  // ✅ Called when payment actually succeeds - mark as successful but don't close yet
+  // Let EnrollmentPopup show the success popup first
+  const handlePaymentSuccess = () => {
+    setPaymentSuccessful(true);
+    // Don't close here - let EnrollmentPopup show success popup first
+    // The onClose callback will be called when user closes the success popup
+  };
+
+  // ✅ Called when EnrollmentPopup is closed (either after success popup or cancel)
+  const handlePopupClose = () => {
+    setPopupOpen(false);
+
+    // Only trigger enrollment success if payment was actually successful
+    if (paymentSuccessful) {
+      if (onEnrollSuccess) {
+        onEnrollSuccess();
+      }
+      onClose();
+      setPaymentSuccessful(false); // Reset for next time
+    }
+    // If payment wasn't successful (cancelled), just close popup without triggering success
   };
 
   return (
@@ -268,15 +290,10 @@ const EnrollNow = ({ course, onClose, onEnrollSuccess }) => {
         </div>
       </div>
 
+      {/* ✅ Fixed: onSubmit marks success, onClose checks if payment succeeded */}
       <EnrollmentPopup
         isOpen={isPopupOpen}
-        onClose={() => {
-          setPopupOpen(false);
-          // Call the success callback if provided when closing
-          if (onEnrollSuccess) {
-            onEnrollSuccess();
-          }
-        }}
+        onClose={handlePopupClose}
         course={{
           id: course.id,
           course_name: course.course_name,
@@ -286,10 +303,7 @@ const EnrollNow = ({ course, onClose, onEnrollSuccess }) => {
           name: `${formData.firstName} ${formData.lastName}`,
           email: formData.email,
         }}
-        onSubmit={() => {
-          // Don't close here - let EnrollmentPopup show success popup first
-          // The onClose callback will be called when user closes the success popup
-        }}
+        onSubmit={handlePaymentSuccess}
       />
     </>
   );
